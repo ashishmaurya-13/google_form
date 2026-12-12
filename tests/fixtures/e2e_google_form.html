@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>E2E Registration Survey - Google Forms</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    [role="listitem"] { margin-bottom: 16px; padding: 12px; border: 1px solid #d0d7de; border-radius: 6px; }
+    .hidden { display: none; }
+    [role="radio"], [role="checkbox"], [role="option"], [role="button"], [role="listbox"] {
+      cursor: pointer; padding: 4px 8px; margin: 2px 0; display: inline-block; border: 1px solid #ccc;
+    }
+    [aria-checked="true"] { background: #dbeafe; border-color: #2563eb; font-weight: bold; }
+    [role="alert"] { color: #b91c1c; font-weight: bold; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div role="heading" aria-level="1" class="F9yp7e">E2E Registration Survey</div>
+  <div class="cBGGJ">Controlled local fixture simulating multi-section Google Form interactions.</div>
+
+  <div id="validation-alert" role="alert" class="hidden">This is a required question</div>
+
+  <!-- SECTION 1 -->
+  <div id="section-1">
+    <div role="heading" aria-level="2">Applicant Details</div>
+
+    <div role="listitem" data-params='%.@.[5001,"Full Name",null,0,[[6001,null,true]]]'>
+      <div role="heading" aria-level="3">Full Name <span aria-label="Required question">*</span></div>
+      <input id="inp-name" type="text" name="entry.6001" aria-label="Full Name" required />
+    </div>
+
+    <div role="listitem" data-params='%.@.[5002,"Email Address",null,0,[[6002,null,true]]]'>
+      <div role="heading" aria-level="3">Email Address <span aria-label="Required question">*</span></div>
+      <input id="inp-email" type="email" name="entry.6002" aria-label="Email Address" required />
+    </div>
+
+    <div role="listitem" data-params='%.@.[5003,"Mobile Number",null,0,[[6003,null,true]]]'>
+      <div role="heading" aria-level="3">Mobile Number <span aria-label="Required question">*</span></div>
+      <input id="inp-phone" type="text" name="entry.6003" aria-label="Mobile Number" required />
+    </div>
+
+    <div role="listitem" data-params='%.@.[5004,"Bio Summary",null,1,[[6004,null,false]]]'>
+      <div role="heading" aria-level="3">Bio Summary</div>
+      <textarea id="inp-bio" name="entry.6004" aria-label="Bio Summary"></textarea>
+    </div>
+
+    <div role="listitem" data-params='%.@.[5005,"Department",null,3,[[6005,null,true]]]'>
+      <div role="heading" aria-level="3">Department <span aria-label="Required question">*</span></div>
+      <div id="dept-listbox" role="listbox" aria-required="true" tabindex="0" onclick="toggleDeptPopup()">Choose</div>
+      <div id="dept-popup" class="hidden">
+        <div role="option" data-value="CSE" onclick="pickDept('CSE')">CSE</div>
+        <div role="option" data-value="IT" onclick="pickDept('IT')">IT</div>
+        <div role="option" data-value="ECE" onclick="pickDept('ECE')">ECE</div>
+      </div>
+    </div>
+
+    <div role="button" tabindex="0" onclick="advanceSection2()">Next</div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div id="section-2" class="hidden">
+    <div role="heading" aria-level="2">Preferences &amp; Schedule</div>
+
+    <div role="listitem" data-params='%.@.[5006,"Experience Level",null,2,[[6006,null,true]]]'>
+      <div role="heading" aria-level="3">Experience Level <span aria-label="Required question">*</span></div>
+      <div role="radiogroup" aria-label="Experience Level" aria-required="true">
+        <div role="radio" aria-checked="false" data-value="Junior" aria-label="Junior" onclick="selectRadio(this)">Junior</div>
+        <div role="radio" aria-checked="false" data-value="Senior" aria-label="Senior" onclick="selectRadio(this)">Senior</div>
+      </div>
+    </div>
+
+    <div role="listitem" data-params='%.@.[5007,"Preferred Tracks",null,4,[[6007,null,false]]]'>
+      <div role="heading" aria-level="3">Preferred Tracks</div>
+      <div role="group" aria-label="Preferred Tracks">
+        <div role="checkbox" aria-checked="false" data-answer-value="AI & ML" aria-label="AI & ML" onclick="toggleCheckbox(this)">AI &amp; ML</div>
+        <div role="checkbox" aria-checked="false" data-answer-value="Cloud" aria-label="Cloud" onclick="toggleCheckbox(this)">Cloud</div>
+        <div role="checkbox" aria-checked="false" data-answer-value="Security" aria-label="Security" onclick="toggleCheckbox(this)">Security</div>
+      </div>
+    </div>
+
+    <div role="listitem" data-params='%.@.[5008,"Start Date",null,9,[[6008,null,true]]]'>
+      <div role="heading" aria-level="3">Start Date <span aria-label="Required question">*</span></div>
+      <input id="inp-date" type="date" name="entry.6008" aria-label="Start Date" required />
+    </div>
+
+    <div role="listitem" data-params='%.@.[5009,"Preferred Time",null,10,[[6009,null,false]]]'>
+      <div role="heading" aria-level="3">Preferred Time</div>
+      <input id="inp-time" type="time" name="entry.6009" aria-label="Preferred Time" />
+    </div>
+
+    <div role="listitem" data-linear-scale="true" data-params='%.@.[5010,"Satisfaction",null,5,[[6010,null,false]]]'>
+      <div role="heading" aria-level="3">Satisfaction</div>
+      <span class="g209c">Poor</span>
+      <div role="radiogroup" aria-label="Satisfaction">
+        <div role="radio" aria-checked="false" data-value="1" aria-label="1" onclick="selectRadio(this)">1</div>
+        <div role="radio" aria-checked="false" data-value="2" aria-label="2" onclick="selectRadio(this)">2</div>
+        <div role="radio" aria-checked="false" data-value="3" aria-label="3" onclick="selectRadio(this)">3</div>
+        <div role="radio" aria-checked="false" data-value="4" aria-label="4" onclick="selectRadio(this)">4</div>
+        <div role="radio" aria-checked="false" data-value="5" aria-label="5" onclick="selectRadio(this)">5</div>
+      </div>
+      <span class="Z7i9Nd">Excellent</span>
+    </div>
+
+    <div role="listitem" data-grid-type="radio" data-params='%.@.[5011,"Skill Matrix",null,7,[[6011,null,false]]]'>
+      <div role="heading" aria-level="3">Skill Matrix</div>
+      <div role="radiogroup" aria-label="Python">
+        <div role="radio" aria-checked="false" data-value="Beginner" aria-label="Beginner" onclick="selectRadio(this)">Beginner</div>
+        <div role="radio" aria-checked="false" data-value="Advanced" aria-label="Advanced" onclick="selectRadio(this)">Advanced</div>
+      </div>
+    </div>
+
+    <div role="button" tabindex="0" onclick="submitForm()">Submit</div>
+  </div>
+
+  <!-- CONFIRMATION SCREEN -->
+  <div id="confirmation-screen" class="hidden" data-confirmation-page="true">
+    <div class="freebirdFormviewerViewResponseConfirmationMessage">Your response has been recorded.</div>
+    <a href="#">Submit another response</a>
+  </div>
+
+  <script>
+    window.__submitted = false;
+    function toggleDeptPopup() {
+      document.getElementById("dept-popup").classList.toggle("hidden");
+    }
+    function pickDept(val) {
+      const lb = document.getElementById("dept-listbox");
+      lb.innerText = val;
+      lb.setAttribute("data-selected", val);
+      document.getElementById("dept-popup").classList.add("hidden");
+    }
+    function selectRadio(el) {
+      const group = el.closest('[role="radiogroup"]');
+      group.querySelectorAll('[role="radio"]').forEach((r) => r.setAttribute("aria-checked", "false"));
+      el.setAttribute("aria-checked", "true");
+    }
+    function toggleCheckbox(el) {
+      const cur = el.getAttribute("aria-checked") === "true";
+      el.setAttribute("aria-checked", cur ? "false" : "true");
+    }
+    function advanceSection2() {
+      const name = document.getElementById("inp-name").value.trim();
+      const email = document.getElementById("inp-email").value.trim();
+      const phone = document.getElementById("inp-phone").value.trim();
+      const dept = document.getElementById("dept-listbox").getAttribute("data-selected") || "";
+      const alertEl = document.getElementById("validation-alert");
+      if (!name || !email || !phone || !dept) {
+        alertEl.classList.remove("hidden");
+        return;
+      }
+      alertEl.classList.add("hidden");
+      document.getElementById("section-1").classList.add("hidden");
+      document.getElementById("section-2").classList.remove("hidden");
+    }
+    function submitForm() {
+      const levelChecked = document.querySelector('#section-2 [aria-label="Experience Level"] [aria-checked="true"]');
+      const dateVal = document.getElementById("inp-date").value.trim();
+      const alertEl = document.getElementById("validation-alert");
+      if (!levelChecked || !dateVal) {
+        alertEl.classList.remove("hidden");
+        return;
+      }
+      alertEl.classList.add("hidden");
+      window.__submitted = true;
+      document.getElementById("section-2").classList.add("hidden");
+      document.getElementById("confirmation-screen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Core Web UI
+streamlit>=1.38.0
+
+# Browser Automation
+playwright>=1.48.0
+
+# Spreadsheet & Data Processing
+pandas>=2.2.0
+openpyxl>=3.1.5
+
+# Google Sheets Integration
+google-api-python-client>=2.140.0
+google-auth>=2.34.0
+google-auth-httplib2>=0.2.0
+requests>=2.32.0
+
+# Configuration & Utilities
+python-dotenv>=1.0.1
+
+# Testing
+pytest>=8.3.0

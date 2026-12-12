@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registration &amp; Feedback Survey - Google Forms</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    [role="listitem"], .question-item { margin-bottom: 18px; padding: 12px; border: 1px solid #ddd; }
+    .hidden { display: none; }
+    [role="option"] { padding: 4px 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div role="heading" aria-level="1" class="F9yp7e">Registration &amp; Feedback Survey</div>
+  <div class="cBGGJ">Please complete all accessible sections.</div>
+
+  <!-- SECTION 1 -->
+  <div id="section-1">
+    <div role="heading" aria-level="2">Applicant Details</div>
+
+    <!-- 1. Short Answer (Required) -->
+    <div role="listitem" data-params='%.@.[1001,"Full Name",null,0,[[111111,null,true]]]'>
+      <div role="heading" aria-level="3">Full Name <span aria-label="Required question">*</span></div>
+      <div class="gubaDc">Enter your legal name</div>
+      <input type="text" name="entry.111111" aria-label="Full Name" required maxlength="80" />
+    </div>
+
+    <!-- 2. Paragraph (Optional) -->
+    <div role="listitem" data-params='%.@.[1002,"Bio Summary",null,1,[[222222,null,false]]]'>
+      <div role="heading" aria-level="3">Bio Summary</div>
+      <textarea name="entry.222222" aria-label="Bio Summary" maxlength="500"></textarea>
+    </div>
+
+    <!-- 3. Multiple Choice with Other (Required) -->
+    <div role="listitem" data-params='%.@.[1003,"Experience Level",null,2,[[333333,null,true]]]'>
+      <div role="heading" aria-level="3">Experience Level <span aria-label="Required question">*</span></div>
+      <div role="radiogroup" aria-required="true">
+        <div role="radio" data-value="Junior" aria-label="Junior" tabindex="0">Junior</div>
+        <div role="radio" data-value="Mid-Level" aria-label="Mid-Level" tabindex="0">Mid-Level</div>
+        <div role="radio" data-value="Senior" aria-label="Senior" tabindex="0">Senior</div>
+        <div role="radio" data-other-option="true" aria-label="Other:" tabindex="0">Other:</div>
+      </div>
+    </div>
+
+    <!-- 4. Checkboxes -->
+    <div role="listitem" data-params='%.@.[1004,"Preferred Tracks",null,4,[[444444,null,false]]]'>
+      <div role="heading" aria-level="3">Preferred Tracks</div>
+      <div role="group">
+        <div role="checkbox" data-answer-value="AI &amp; ML" aria-label="AI &amp; ML">AI &amp; ML</div>
+        <div role="checkbox" data-answer-value="Cloud" aria-label="Cloud">Cloud</div>
+        <div role="checkbox" data-answer-value="Security" aria-label="Security">Security</div>
+      </div>
+    </div>
+
+    <!-- 5. Dynamic Dropdown (options appear on click) -->
+    <div role="listitem" data-params='%.@.[1005,"Department",null,3,[[555555,null,true]]]'>
+      <div role="heading" aria-level="3">Department <span aria-label="Required question">*</span></div>
+      <div role="listbox" aria-required="true" tabindex="0" onclick="openDeptMenu()">Choose</div>
+      <div id="dept-popup" class="hidden">
+        <div role="option" data-value="CSE">CSE</div>
+        <div role="option" data-value="IT">IT</div>
+        <div role="option" data-value="ECE">ECE</div>
+      </div>
+    </div>
+
+    <!-- Duplicate question intentionally sharing entry ID to test deduplication -->
+    <div role="listitem" data-params='%.@.[1001,"Full Name",null,0,[[111111,null,true]]]'>
+      <div role="heading" aria-level="3">Full Name <span aria-label="Required question">*</span></div>
+      <input type="text" name="entry.111111" aria-label="Full Name" required />
+    </div>
+
+    <div role="button" tabindex="0" onclick="goSection2()">Next</div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div id="section-2" class="hidden">
+    <div role="heading" aria-level="2">Ratings &amp; Schedule</div>
+
+    <!-- 6. Linear Scale -->
+    <div role="listitem" data-linear-scale="true" data-params='%.@.[2001,"Satisfaction",null,5,[[666666,null,false]]]'>
+      <div role="heading" aria-level="3">Satisfaction</div>
+      <span class="g209c">Poor</span>
+      <div role="radiogroup">
+        <div role="radio" data-value="1" aria-label="1">1</div>
+        <div role="radio" data-value="2" aria-label="2">2</div>
+        <div role="radio" data-value="3" aria-label="3">3</div>
+        <div role="radio" data-value="4" aria-label="4">4</div>
+        <div role="radio" data-value="5" aria-label="5">5</div>
+      </div>
+      <span class="Z7i9Nd">Excellent</span>
+    </div>
+
+    <!-- 7. Rating -->
+    <div role="listitem" data-rating="true" data-params='%.@.[2002,"Star Rating",null,18,[[666667,null,false]]]'>
+      <div role="heading" aria-level="3">Star Rating</div>
+      <div role="radiogroup" aria-label="Star rating">
+        <div role="radio" data-value="1" aria-label="1 star">1</div>
+        <div role="radio" data-value="2" aria-label="2 stars">2</div>
+        <div role="radio" data-value="3" aria-label="3 stars">3</div>
+        <div role="radio" data-value="4" aria-label="4 stars">4</div>
+        <div role="radio" data-value="5" aria-label="5 stars">5</div>
+      </div>
+    </div>
+
+    <!-- 8. Date -->
+    <div role="listitem" data-params='%.@.[2003,"Start Date",null,9,[[777777,null,true]]]'>
+      <div role="heading" aria-level="3">Start Date <span aria-label="Required question">*</span></div>
+      <input type="date" aria-label="Start Date" required />
+    </div>
+
+    <!-- 9. Time -->
+    <div role="listitem" data-params='%.@.[2004,"Preferred Time",null,10,[[888888,null,false]]]'>
+      <div role="heading" aria-level="3">Preferred Time</div>
+      <input type="time" aria-label="Preferred Time" />
+    </div>
+
+    <!-- 10. Multiple-Choice Grid -->
+    <div role="listitem" data-grid-type="radio" data-params='%.@.[2005,"Skill Matrix",null,7,[[999001,null,false]]]'>
+      <div role="heading" aria-level="3">Skill Matrix</div>
+      <div role="radiogroup" aria-label="Python">
+        <div role="radio" data-value="Beginner" aria-label="Beginner">Beginner</div>
+        <div role="radio" data-value="Advanced" aria-label="Advanced">Advanced</div>
+      </div>
+      <div role="radiogroup" aria-label="SQL">
+        <div role="radio" data-value="Beginner" aria-label="Beginner">Beginner</div>
+        <div role="radio" data-value="Advanced" aria-label="Advanced">Advanced</div>
+      </div>
+    </div>
+
+    <!-- 11. Checkbox Grid -->
+    <div role="listitem" data-grid-type="checkbox" data-params='%.@.[2006,"Availability Grid",null,7,[[999002,null,false]]]'>
+      <div role="heading" aria-level="3">Availability Grid</div>
+      <div role="group" aria-label="Monday">
+        <div role="checkbox" data-answer-value="Morning" aria-label="Morning">Morning</div>
+        <div role="checkbox" data-answer-value="Evening" aria-label="Evening">Evening</div>
+      </div>
+      <div role="group" aria-label="Tuesday">
+        <div role="checkbox" data-answer-value="Morning" aria-label="Morning">Morning</div>
+        <div role="checkbox" data-answer-value="Evening" aria-label="Evening">Evening</div>
+      </div>
+    </div>
+
+    <!-- 12. File Upload -->
+    <div role="listitem" data-file-upload="true" data-params='%.@.[2007,"Resume Upload",null,13,[[999003,null,false]]]'>
+      <div role="heading" aria-level="3">Resume Upload</div>
+      <div>Upload up to 2 files. Max 10 MB. Sign in to upload files.</div>
+      <div role="button" tabindex="0">Add file</div>
+    </div>
+
+    <!-- 13. Unknown/Custom -->
+    <div role="listitem" data-question-id="custom_99">
+      <div role="heading" aria-level="3">Custom Interactive Widget</div>
+      <div class="custom-canvas">Interactive Map Widget</div>
+    </div>
+
+    <div role="button" tabindex="0" onclick="window.__submitted = true;">Submit</div>
+  </div>
+
+  <script>
+    function openDeptMenu() {
+      document.getElementById("dept-popup").classList.remove("hidden");
+    }
+    function goSection2() {
+      document.getElementById("section-1").classList.add("hidden");
+      document.getElementById("section-2").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>

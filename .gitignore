@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+data/google_credentials.json
+*credentials*.json
+*service-account*.json
+
+# Database and runtime data (preserve .gitkeep directory markers)
+*.db
+*.sqlite
+*.sqlite3
+data/*
+!data/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Generated & temporary files
+*.log
+*.log.*
+*.tmp
+*.bak
+*.backup
+*.backup_*
+
+# Browser automation
+playwright/.cache/
+browser_data/
+
+# Testing & Coverage
+.coverage
+htmlcov/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
